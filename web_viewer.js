@@ -21,7 +21,7 @@ function meshBuffers(buffer,e){
       throw Error('Invalid Atlas accessor');
     return new Type(buffer,bin+(block.byteOffset||0)+offset,a.count*width);
   }
-  const size=e.category==='RetroTown'?128:e.category==='RetroQuest'?32:0;
+  const size=e.tileSize||0;
   const stride=size?16:10;
   const lo=[Infinity,Infinity,Infinity], hi=[-Infinity,-Infinity,-Infinity];
   let total=0;
@@ -141,7 +141,7 @@ function buildViewer() {
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());
   for(let i=0;i<3;i++)gl.enableVertexAttribArray(i);
   const textures={};
-  for(const size of [32,128]){
+  for(const size of [32,96,128]){
     const target=gl.TEXTURE_2D_ARRAY;
     const texture=gl.createTexture();
     gl.bindTexture(target,texture);

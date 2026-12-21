@@ -9,6 +9,8 @@ const safe=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&
 const codes=['Модели','Материалы'];
 let sets;
 const placement={Floor:'Снизу',Wall:'Сзади',Table:'Снизу',Ceiling:'Сверху'};
+const sandbox=['Junkyard','Flat','Courtyard','Oddities'];
+const sandboxWords="песочница пропы хлам source sandbox gmod garrys garry's mod гаррис мод";
 function panel(){
   $('models').classList.toggle('active',!app.tab);
   $('mats').classList.toggle('active',!!app.tab);
@@ -19,6 +21,7 @@ function panel(){
   const section=(k,title,n)=>'<button data-group="'+k+'" class="'+(k===app.group?'active':'')+'">'+title+' <small>'+n+'</small></button>';
   let html='<h4>Библиотека</h4>'+section('','Все '+codes[app.tab].toLowerCase(),data.length);
   const groups=app.tab?[['Поверхности',...counts.keys()]]:[
+   ['Песочница',...sandbox],
    ['Стили и эпохи','PixelWorld','Voxel','RetroTown','RetroQuest','Orbital','Mythic','City'],
    ['Крупные объекты','Wilds','Landmarks','Halls'],
    ['Природа','Trees','Rocks','Foliage','Botanics','Minerals'],
@@ -26,6 +29,7 @@ function panel(){
    ['Обстановка','Home','Hotel','Office','Workshop','Lights','Decor','Street','Tech']];
   for(const [name,...keys] of groups){
     html+='<h4>'+name+'</h4>';
+    if(name==='Песочница')html+=section('sandbox','Вся песочница',sandbox.reduce((sum,k)=>sum+counts.get(k),0));
     for(const k of keys)if(counts.has(k))html+=section(k,categories[k]?.[0]||k,counts.get(k));
   }
   $('sections').innerHTML=html+'<div class="help"><details><summary>Импорт в Studio</summary><p>Открой File → Import, выбери GLB и масштаб Studs. Отключи Merge Meshes для раздельной перекраски. Включи Set Pivot to Scene Origin.</p></details><button id="csv">Скачать список моделей</button></div>';
@@ -43,15 +47,15 @@ function filter(){
   const words=norm($('query').value).split(/\s+/).filter(Boolean);
   const budget=$('budget').value;
   const results=sets[app.tab].filter(e=>
-    (!app.group||e.category===app.group)&&
+    (!app.group||e.category===app.group||(app.group==='sandbox'&&sandbox.includes(e.category)))&&
     (app.tab||!budget||tier(e)===budget)&&
     words.every(w=>e.key.includes(w)));
   const sort=$('order').value;
   if(!app.tab&&sort==='scale')results.sort((a,b)=>Math.max(...b.size)-Math.max(...a.size));
   if(!app.tab&&['less','more'].includes(sort))results.sort((a,b)=>(a.tris-b.tris)*(sort==='less'?1:-1));
-  if((app.tab||sort==='featured')&&!app.group&&!words.length)results.sort((a,b)=>a.priority-b.priority);
+  if((app.tab||sort==='featured')&&(!app.group||app.group==='sandbox')&&!words.length)results.sort((a,b)=>a.priority-b.priority);
   app.list=results;app.shown=0;
-  $('heading').textContent=app.group?(categories[app.group]?.[0]||app.group):codes[app.tab];
+  $('heading').textContent=app.group==='sandbox'?'Песочница':app.group?(categories[app.group]?.[0]||app.group):codes[app.tab];
   $('count').textContent=results.length?'В подборке '+num(results.length)+(app.tab?'   ·   PBR, четыре карты':'   ·   GLB по одному или разделом в ZIP'):'Ничего не найдено. Проверь раздел или запрос.';
   previews.disconnect();
   $('cards').replaceChildren();append();
@@ -109,7 +113,7 @@ const keywords={Voxel:'пиксель воксель voxel pixel',PixelWorld:'п
 function startCatalog(){
   sets=[modelsData,mapsData];
   for(const [i,set] of sets.entries())for(const e of set){
-    e.key=norm([e.name,e.title,labels(e),e.category,keywords[e.category]].join(' '));
+    e.key=norm([e.name,e.title,labels(e),e.category,keywords[e.category],sandbox.includes(e.category)?sandboxWords:''].join(' '));
     const score=featured[i].indexOf(+id(e).slice(1));
     e.priority=score<0?10000:score;
   }

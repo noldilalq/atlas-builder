@@ -11,7 +11,8 @@ function route(type,code){
   return 'vault/'+type+'/'+code.slice(0,-2)+'/'+code+'.bin';
 }
 async function openFile(path,key=accessKey) {
-  const response=await fetch(path,{credentials:'omit',referrerPolicy:'no-referrer'});
+  const url=(path==='vault/index.bin'||path==='vault/list.bin')?path+'?v=6200':path;
+  const response=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer'});
   if(!response.ok)throw Error('HTTP '+response.status);
   const bytes=new Uint8Array(await response.arrayBuffer());
   const params={name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:encodeText.encode(path)};
@@ -157,3 +158,4 @@ function setDownloads(entry) {
   section.onclick=()=>download(section,()=>downloadZip(section,group,packageName));
   getNode('links').replaceChildren(single,section);
 }
+
