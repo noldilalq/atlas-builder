@@ -1,0 +1,112 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Атлас  /  Библиотека билдера</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#282f2a;background:#f8f8f3;font:15px/1.45 "Segoe UI",Arial,sans-serif}
+button,select,input{font:inherit;color:inherit}button,select,a{cursor:pointer}button{border:none;background:none;padding:0}
+a{text-decoration:none;color:inherit}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #d47947;outline-offset:3px}
+header{height:74px;padding:0 3vw;background:#142f29;color:#fbf9ed;display:flex;align-items:center;gap:4vw;position:sticky;top:0;z-index:3}
+.brand{font-size:23px;font-weight:700;letter-spacing:3px;display:flex;align-items:center;gap:11px}
+nav{display:flex;align-items:stretch;gap:24px;height:100%}nav button{color:#bbc9be;font-weight:500;display:flex;align-items:center;gap:10px;border-bottom:3px solid transparent;padding-top:3px}
+nav button.active{border-color:#f6cb81;color:#fff9e6}
+nav b{font:12px Consolas,monospace;background:#2c4942;border-radius:4px;padding:3px 6px}
+.search{margin-left:auto;width:min(34vw,480px);display:flex;align-items:center;gap:10px;padding:0 15px;height:40px;background:#28453d;border-radius:7px}
+.search input{background:none;border:none;outline:none;width:100%;color:#fff}.search input::placeholder{color:#b4c6bf}.search:focus-within{box-shadow:0 0 0 1px #e6ce93}
+.layout{display:grid;grid-template-columns:235px auto;gap:2.55vw;max-width:2100px;margin:auto;padding:32px 3vw 90px}
+aside{position:sticky;top:99px;max-height:calc(100vh - 118px);overflow:auto;scrollbar-width:thin;padding-right:10px}
+aside button{display:flex;align-items:center;justify-content:space-between;width:100%;border-radius:6px;padding:8px 11px;text-align:left;font-size:14px}
+aside button:hover{background:#eeeee6}aside button.active{background:#dce7dc;color:#154537;font-weight:600}
+aside small{font:12px Consolas;color:#727a72}aside h4,.caps{font-size:11px;letter-spacing:1.55px;color:#727b71;text-transform:uppercase;font-weight:650;margin:21px 10px 6px}
+aside h4:first-child{margin-top:0}aside a{display:block;color:#2e5f51;margin:18px 10px;font-size:14px}
+main{min-width:0}.bar,.tools,.meta,.foot,.topline{display:flex;align-items:center;gap:11px}.bar{justify-content:space-between;flex-wrap:wrap;margin:0 0 22px}
+h1,h2{font-weight:600;line-height:1.16;letter-spacing:-.75px;margin:0}h1{font-size:30px}h2{font-size:26px}
+select,.light{background:#fffefa;border:1px solid #d9ddd5;border-radius:7px;padding:9px 13px;font-size:14px}
+#count{color:#6b756d;margin:6px 0 0;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(224px,100%),1fr));gap:18px}
+.item{border:1px solid #e0e1d8;overflow:hidden;border-radius:10px;background:#fffefa;display:flex;flex-direction:column;text-align:left;transition:box-shadow .16s, transform .16s}
+.item:hover{transform:translateY(-3px);box-shadow:0 6px 17px #21362816;border-color:#b9c3b5}
+.image{display:block;position:relative;width:100%;aspect-ratio:1.152;background:radial-gradient(ellipse at 50% 40%,#f6f5ee,#e7e6dc)}
+.image img{width:100%;height:100%;position:absolute;object-fit:contain;inset:0}.image.tex img{object-fit:cover}
+.tag{position:absolute;left:11px;top:11px;border-radius:4px;background:#fffff4de;padding:2px 6px;font:12px Consolas,monospace;color:#4c5a50}
+.text{display:block;width:100%;padding:13px 15px 15px}.title{font-size:16px;font-weight:620;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;display:block;text-overflow:ellipsis}
+.meta{font-size:12px;color:#68746d;justify-content:space-between;margin-top:6px;gap:4px;white-space:nowrap}
+.meta span:first-child{overflow:hidden;text-overflow:ellipsis}.meta span:last-child{font-family:Consolas,monospace;display:flex;align-items:center;gap:6px}
+.tier{display:inline-block;width:7px;height:7px;border-radius:50%;background:#619677}.M{background:#d59b37}.H{background:#c4654a}
+#more{margin:24px auto;display:block;padding:12px 27px;background:#e1e9e1;color:#154537;border-radius:6px}
+[hidden]{display:none!important}
+dialog{background:#fffef9;color:inherit;width:min(1100px,93vw);padding:0;border:0;border-radius:14px;max-height:93vh}
+dialog::backdrop{background:#0d211d9c;backdrop-filter:blur(4px)}
+.details{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(330px,1fr)}
+.hero{display:flex;flex-direction:column;justify-content:space-between;height:min(722px,89vh);position:relative;background:radial-gradient(#f8f6f0,#e3e3d8);border-right:1px solid #ddd}
+#canvas,#poster{position:absolute;top:8%;width:100%;height:82%;object-fit:contain;touch-action:none}#canvas{cursor:grab}#canvas:active{cursor:grabbing}
+.topline,.foot{justify-content:space-between;padding:15px;z-index:1}.foot{font-size:13px;color:#69736c}.topline .caps{margin:0;font:14px Consolas,monospace;letter-spacing:1px}
+.round{width:35px;height:35px;border-radius:50%;background:#fffff6cf;border:1px solid #91978844;font-size:20px;flex-shrink:0}
+.info{padding:27px 28px;max-height:min(722px,89vh);overflow-y:auto;scrollbar-width:thin}
+.info .caps{margin:20px 0 9px}.info .caps:first-child{margin:3px 30px 15px 0;color:#4f7661}
+#close{position:absolute;right:13px;top:13px;z-index:2}#file{font:12px/1.6 Consolas,monospace;color:#627368;overflow-wrap:anywhere;margin-top:10px}
+#spec{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-block:1px solid #e0e2d9;padding:16px 0;margin-top:16px}#spec small{color:#667169;display:block}
+#spec b{display:block;font-weight:600;font-size:14px;margin-top:3px}
+.actions{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}
+.primary{padding:11px 18px;font-size:14px;background:#1f5142;color:white;border-radius:6px;font-weight:600}
+.primary:hover{background:#2c6e5a}.light:hover,.round:hover{background:#edece2}
+.swatch{display:flex;align-items:center;padding:6px 0;gap:10px}.swatch span{color:#72766e;font:12px Consolas;margin-left:auto}
+.swatch input{width:31px;height:29px;padding:0;border:none;background:none;cursor:pointer}
+.swatch input::-webkit-color-swatch{border-radius:4px;border:1px solid #8883}.swatch input::-webkit-color-swatch-wrapper{padding:0}
+.swatch b{font-size:13px;font-weight:500}.notes{font-size:13px;color:#687169}
+#reset{font-size:13px;text-decoration:underline;color:#316752}
+#materials{margin-top:22px}
+@media(min-width:1650px){.grid{grid-template-columns:repeat(auto-fill,minmax(261px,1fr))}}
+@media(max-width:980px){.layout{grid-template-columns:182px auto;gap:12px}aside button{font-size:12px}.grid{gap:12px;grid-template-columns:repeat(auto-fill,minmax(184px,1fr))}.brand{font-size:19px}}
+@media(max-width:740px){header{height:auto;flex-wrap:wrap;gap:12px;padding:12px 4vw}.brand{font-size:16px}nav{margin-left:auto;gap:10px}nav button{font-size:13px}nav b{display:none}.search{width:100%}.layout{display:block;padding-top:16px}aside{display:flex;gap:6px;position:static;margin-bottom:16px}aside h4,aside a{display:none}aside button{white-space:nowrap;gap:8px;width:auto;font-size:13px;background:#edede7}.grid{grid-template-columns:1fr 1fr}.meta{flex-wrap:wrap}.text{padding:10px}.title{font-size:14px}.bar{margin-bottom:13px}h1{font-size:24px}.tools{gap:5px;width:100%}select{font-size:12px;min-width:0;max-width:60%}.details{display:block}.hero{height:43vh}#hint{font-size:11px}.info{padding:18px;max-height:none}.topline{padding-right:60px}}
+#gate{min-height:100dvh;background:#15332c;color:#f6f5ea;display:grid;place-items:center;padding:24px}
+#gate form{width:min(434px,100%);display:flex;flex-direction:column;gap:15px}
+#gate .brand{color:#f1ca86;margin-bottom:20px}
+#gate p{color:#c6d6cb;margin:0 0 7px;line-height:1.55}
+#gate input{color:white;background:#23463d;border:1px solid #669183;border-radius:8px;padding:13px;width:100%}
+#gate button{background:#f1ca86;color:#173b32;font-weight:650;border-radius:8px;padding:13px}
+#gate small{color:#b0c9bd}
+#gate button:disabled,.actions button:disabled{opacity:.65;cursor:progress}
+button.swatch{width:100%;text-align:left}
+button.swatch:hover b{color:#287059;text-decoration:underline}
+.error{color:#983714}
+#toolsHint{margin-top:13px}
+.help{margin-top:18px;border-top:1px solid #dedfd6;padding:14px 10px 24px;font-size:13px;color:#51665a}
+.help button{font-weight:600;padding:7px 0}
+.help summary{cursor:pointer;font-weight:600}
+#poster{padding:10px}
+.image img:not([src]){opacity:0}
+@media(max-width:740px){.help{display:none}.foot{padding:10px}}
+</style>
+<body>
+<section id="gate">
+<form id="unlock">
+<div class="brand"><svg width="32" height="36" viewBox="0 0 32 36" fill="none" stroke="#f1ca86" stroke-width="2.1"><path d="M2 26 16 34 30 26M2 19 16 27 30 19M2 11 16 19 30 11 16 3Z"/></svg>АТЛАС</div>
+<h1>Закрытый каталог</h1>
+<p id="status" role="status">Открой полную ссылку от владельца или вставь её сюда вместе с частью после #.</p>
+<input type="password" id="invite" placeholder="Ссылка с ключом" autocomplete="off" aria-label="Ссылка с ключом" required>
+<button id="enter">Открыть каталог</button>
+<small>Тот, у кого есть ссылка, сможет скачать файлы.</small>
+<noscript>Включи JavaScript для расшифровки в браузере.</noscript>
+</form></section>
+<div id="library" hidden><header>
+<div class="brand"><svg width="32" height="36" viewBox="0 0 32 36" fill="none" stroke="#f1ca86" stroke-width="2.1"><path d="M2 26 16 34 30 26M2 19 16 27 30 19M2 11 16 19 30 11 16 3Z"/></svg>АТЛАС</div>
+<nav><button id="models" class="active">Модели <b>5200</b></button><button id="mats">Материалы <b>200</b></button></nav>
+<label class="search"><svg width="19" height="20" viewBox="0 0 22 22" fill="none" stroke="#c6d4cc" stroke-width="1.8"><circle cx="9.5" cy="9.5" r="6.8"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Поиск по названию или коду" aria-label="Поиск"></label></header>
+<div class="layout"><aside id="sections"></aside><main>
+<div class="bar"><div><h1 id="heading"></h1><p id="count"></p></div>
+<div class="tools"><select id="budget" aria-label="Бюджет"><option value="">Любая сложность</option><option value="L">Лёгкие · до 1000</option><option value="M">Средние · 1001–3000</option><option value="H">Тяжёлые · 3001–5000</option></select>
+<select id="order" aria-label="Сортировка"><option value="featured">Подборка</option><option value="id">По коду</option><option value="less">Сначала лёгкие</option><option value="more">Сначала тяжёлые</option><option value="scale">Сначала крупные</option></select></div></div>
+<div class="grid" id="cards"></div><button id="more">Показать ещё</button>
+</main></div>
+<dialog id="detail"><button id="close" class="round" aria-label="Закрыть">×</button><div class="details">
+<div class="hero"><div class="topline"><span id="code" class="caps"></span><button class="light" id="reset">Сбросить вид</button></div>
+<img id="poster" alt=""><canvas hidden id="canvas"></canvas>
+<div class="foot"><button id="prev" class="round" aria-label="Предыдущая">‹</button><span id="hint"></span><button id="next" class="round" aria-label="Следующая">›</button></div></div>
+<section class="info"><div class="caps" id="subtitle"></div><h2 id="name"></h2><div id="file"></div>
+<div id="spec"></div><div class="actions" id="links"></div><div id="materials"></div>
+</section></div></dialog>
+</div>
+<script src="web_zip.js"></script><script src="web_viewer.js"></script>
+<script src="access.js"></script><script src="catalog.js"></script></body></html>
